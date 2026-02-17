@@ -1,0 +1,40 @@
+{
+  "domain": "cryptocurrency",
+  "purpose": "Monitor cryptocurrency prices and alert when Bitcoin drops below threshold",
+  "target_users": "Crypto traders, investors",
+  "inputs": [
+    {
+      "name": "threshold_price",
+      "type": "number",
+      "required": true,
+      "description": "Price below which to trigger alert (USD)"
+    },
+    {
+      "name": "check_frequency",
+      "type": "duration",
+      "required": false,
+      "default": "5m",
+      "description": "How often to check price"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "price_alert",
+      "type": "notification",
+      "description": "Alert when price drops below threshold"
+    },
+    {
+      "name": "price_status",
+      "type": "markdown",
+      "description": "Current price and trend summary"
+    }
+  ],
+  "skills_needed": ["crypto-tools", "cron-mastery", "message"],
+  "autonomy_level": "operator",
+  "safety_considerations": [
+    "Don't make financial recommendations",
+    "Alert only, don't execute trades",
+    "Respect API rate limits"
+  ],
+  "notes": "Consider supporting multiple cryptocurrencies beyond Bitcoin"
+}
