@@ -1,0 +1,7 @@
+{
+  "name": "codebase-documenter",
+  "version": "1.0.0",
+  "author": "openclaw-agent-team",
+  "description": "Automated documentation generation for codebases",
+  "tags": ["documentation", "code-analysis", "api-docs", "readme"]
+}

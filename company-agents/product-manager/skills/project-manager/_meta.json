@@ -1,0 +1,7 @@
+{
+  "name": "project-manager",
+  "version": "1.0.0",
+  "author": "openclaw-agent-team",
+  "description": "Kanban-style project management for AI agent teams",
+  "tags": ["project-management", "kanban", "task-tracking", "sprints"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "research-coordinator",
+  "version": "1.0.0",
+  "author": "openclaw-agent-team",
+  "description": "Coordinate multi-source research for AI agent teams",
+  "tags": ["research", "synthesis", "citations", "multi-agent"]
+}
