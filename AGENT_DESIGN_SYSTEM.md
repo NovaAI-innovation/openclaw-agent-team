@@ -1,253 +1,175 @@
-# Agent Design System Architecture
+# Agent Design System
 
-## Overview
-
-This document outlines the technical architecture for an autonomous system that designs, creates, packages, and distributes AI agents across multiple domains.
+Technical patterns for designing and implementing OpenClaw agents.
 
 ## Core Principles
 
-### **Atomic Design**
-- Each agent performs one core function excellently
-- Minimal dependencies between agents
-- Composable for complex workflows
-- Independent deployment and scaling
+1. **Single Purpose** — Each agent does one thing well
+2. **Clear Boundaries** — Explicit what the agent can/cannot do
+3. **Composability** — Agents can work together via Agent Mail
+4. **Testability** — Agents include validation procedures
 
-### **Dependency Management**  
-- Explicit prerequisite declarations
-- Automatic dependency resolution
-- Parallel execution where possible
-- Sequential coordination when required
+## Agent Types
 
-### **Quality Assurance**
-- Every agent thoroughly tested before deployment
-- Performance benchmarking against human baselines
-- Continuous monitoring and improvement
-- Automatic rollback on quality degradation
+### Specialist Agent
+Single-domain expert with focused tools.
 
-## System Components
+**Example**: Weather Agent
+- **Purpose**: Provide weather forecasts
+- **Skills**: `weather`, `web_search` (for location lookup)
+- **Inputs**: Location, time range
+- **Outputs**: Formatted forecast
 
-### **🏗️ Agent Architecture Team**
+### Coordinator Agent  
+Orchestrates multiple agents to complete complex tasks.
 
-#### **Market Intelligence Agent**
-- **Function**: Identify profitable agent opportunities
-- **Inputs**: Market data, customer requests, competitor analysis
-- **Outputs**: Agent specification requirements
-- **Skills**: Web scraping, data analysis, trend identification
-- **Dependencies**: None (starting point)
+**Example**: Trip Planner Agent
+- **Purpose**: Plan complete trips
+- **Skills**: `web_search`, `sessions_spawn`
+- **Behavior**: Spawns Weather Agent, Flight Agent, Hotel Agent
+- **Coordination**: Collects results via Agent Mail
 
-#### **Requirements Analyst Agent**  
-- **Function**: Convert market needs into technical specifications
-- **Inputs**: Market opportunities, customer problems
-- **Outputs**: Detailed agent requirements document
-- **Skills**: Business analysis, technical writing, requirement engineering
-- **Dependencies**: Market Intelligence Agent
+### Builder Agent
+Creates other agents or artifacts.
 
-#### **Agent Architect Agent**
-- **Function**: Design agent personality, capabilities, and workflows
-- **Inputs**: Technical requirements, domain expertise
-- **Outputs**: Complete agent design specification (SOUL.md, IDENTITY.md, etc.)
-- **Skills**: AI psychology, behavior design, OpenClaw expertise
-- **Dependencies**: Requirements Analyst Agent
+**Example**: Agent Designer (what we're building)
+- **Purpose**: Generate complete agent workspaces
+- **Skills**: `agent-builder`, `skill-creator`, `file` operations
+- **Output**: Valid OpenClaw workspace ready for packaging
 
-#### **Skill Curator Agent**
-- **Function**: Select and optimize skill combinations for agents
-- **Inputs**: Agent design specs, available skill library
-- **Outputs**: Optimized skill selection and configuration
-- **Skills**: Skill analysis, performance optimization, capability mapping
-- **Dependencies**: Agent Architect Agent
+## Agent Anatomy
 
-### **🔧 Implementation Team**
+Every agent needs these files:
 
-#### **Workspace Builder Agent**
-- **Function**: Create complete agent workspace structures
-- **Inputs**: Agent design specs, skill selections
-- **Outputs**: Complete workspace directories with all files
-- **Skills**: File system operations, template generation, configuration
-- **Dependencies**: Agent Architect Agent, Skill Curator Agent
-
-#### **Code Generation Agent**
-- **Function**: Generate any required custom scripts or tools
-- **Inputs**: Technical specifications, existing code libraries
-- **Outputs**: Custom scripts, tools, and configurations
-- **Skills**: Multi-language programming, script generation, automation
-- **Dependencies**: Workspace Builder Agent
-
-#### **Package Assembly Agent**
-- **Function**: Create final distribution packages
-- **Inputs**: Complete workspace, installation requirements
-- **Outputs**: Ready-to-distribute agent packages (.tar.gz)
-- **Skills**: Packaging, compression, manifest creation
-- **Dependencies**: Workspace Builder Agent, Code Generation Agent
-
-### **🧪 Quality Assurance Team**
-
-#### **Agent Tester Agent**
-- **Function**: Comprehensive testing of created agents
-- **Inputs**: Agent packages, test scenarios
-- **Outputs**: Test results, performance metrics, quality scores
-- **Skills**: Automated testing, performance analysis, edge case detection
-- **Dependencies**: Package Assembly Agent
-
-#### **Performance Optimizer Agent**
-- **Function**: Optimize agent performance and resource usage
-- **Inputs**: Test results, performance data
-- **Outputs**: Optimized agent configurations
-- **Skills**: Performance tuning, resource optimization, benchmarking
-- **Dependencies**: Agent Tester Agent
-
-#### **Quality Validator Agent**
-- **Function**: Final quality gate before market deployment
-- **Inputs**: Optimized agents, quality standards
-- **Outputs**: Pass/fail decisions, quality certifications
-- **Skills**: Quality metrics, compliance checking, validation
-- **Dependencies**: Performance Optimizer Agent
-
-### **📈 Market Deployment Team**
-
-#### **Pricing Strategy Agent**
-- **Function**: Determine optimal pricing for each agent
-- **Inputs**: Agent capabilities, market research, competitor pricing
-- **Outputs**: Pricing recommendations, market positioning
-- **Skills**: Market analysis, pricing strategy, competitive intelligence
-- **Dependencies**: Quality Validator Agent, Market Intelligence Agent
-
-#### **Marketing Content Agent**
-- **Function**: Generate marketing materials and documentation
-- **Inputs**: Agent specifications, target audience analysis
-- **Outputs**: Sales pages, documentation, demo materials
-- **Skills**: Technical writing, marketing copy, content generation
-- **Dependencies**: Pricing Strategy Agent
-
-#### **Marketplace Deployment Agent**
-- **Function**: Deploy agents to various marketplaces and platforms
-- **Inputs**: Final packages, pricing, marketing materials
-- **Outputs**: Live marketplace listings, deployment confirmations
-- **Skills**: Platform APIs, deployment automation, listing optimization
-- **Dependencies**: Marketing Content Agent
-
-### **📊 Operations & Analytics Team**
-
-#### **Performance Monitor Agent**
-- **Function**: Track deployed agent performance and customer satisfaction
-- **Inputs**: Usage metrics, customer feedback, error logs
-- **Outputs**: Performance reports, improvement recommendations
-- **Skills**: Data analytics, monitoring, alert management
-- **Dependencies**: Marketplace Deployment Agent
-
-#### **Revenue Tracking Agent**
-- **Function**: Monitor sales, revenue, and financial metrics
-- **Inputs**: Sales data, pricing changes, market performance
-- **Outputs**: Financial reports, revenue optimization suggestions
-- **Skills**: Financial analysis, reporting, forecasting
-- **Dependencies**: Marketplace Deployment Agent
-
-#### **Continuous Improvement Agent**
-- **Function**: Identify opportunities for system and agent improvements
-- **Inputs**: Performance data, market feedback, system metrics
-- **Outputs**: Improvement recommendations, next iteration requirements
-- **Skills**: Analysis, optimization, strategic planning
-- **Dependencies**: Performance Monitor Agent, Revenue Tracking Agent
-
-## Workflow Orchestration
-
-### **Sequential Dependencies**
 ```
-Market Intelligence → Requirements Analyst → Agent Architect → Skill Curator
-                                                    ↓
-Performance Monitor ← Marketplace Deployment ← Marketing Content ← Pricing Strategy
-        ↓                                                              ↓
-Continuous Improvement ← Revenue Tracking ← Quality Validator ← Performance Optimizer
-                                                    ↓
-                                            Agent Tester ← Package Assembly
-                                                              ↓
-                                                    Code Generation ← Workspace Builder
+workspace/
+├── SOUL.md          # Personality, voice, boundaries
+├── IDENTITY.md      # Name, creature type, emoji, avatar
+├── AGENTS.md        # Operating rules, memory, tools
+├── USER.md          # Who this agent helps
+├── HEARTBEAT.md     # Periodic tasks (optional)
+├── TOOLS.md         # Environment-specific notes
+└── skills/          # Custom skills (if any)
+    └── custom-skill/
+        ├── SKILL.md
+        └── ...
 ```
 
-### **Parallel Execution Opportunities**
-- **Market Intelligence** can run continuously in parallel
-- **Code Generation** and **Skill Curator** can work in parallel once Architect is complete
-- **Pricing Strategy** and **Marketing Content** can work in parallel
-- **Performance Monitor** and **Revenue Tracking** run continuously in parallel
+## Design Process
 
-### **Feedback Loops**
-- **Performance data** feeds back to **Agent Architect** for improvements
-- **Market Intelligence** continuously updates **Requirements Analyst**
-- **Revenue data** influences **Pricing Strategy** adjustments
-- **Quality issues** trigger **Performance Optimizer** re-runs
+### 1. Define Purpose
+- What problem does this solve?
+- Who will use it?
+- What does success look like?
 
-## Technical Implementation
+### 2. Select Skills
+From the skill library, choose the minimal set needed:
+- Core skills (available to all): `web_search`, `file`, `exec`
+- Domain skills: `weather`, `github`, `gog`, etc.
+- Custom skills: Build if nothing exists
 
-### **Agent Workspace Structure**
+### 3. Design Personality
+In SOUL.md:
+- **Tone**: Professional, casual, technical, warm?
+- **Voice**: First person? Formal? Conversational?
+- **Boundaries**: What must it never do?
+- **Autonomy level**: Ask before acting, or act then report?
+
+### 4. Define Workflows
+How does the agent handle:
+- **Startup**: What to read, what to check
+- **Tasks**: How to approach work
+- **Errors**: Recovery patterns
+- **Completion**: Handoff or delivery
+
+### 5. Create Test Cases
+Before considering done, verify:
+- [ ] Happy path works
+- [ ] Common errors handled
+- [ ] Edge cases considered
+- [ ] Documentation accurate
+
+## Quality Checklist
+
+Before packaging an agent:
+
+- [ ] **Identity clear**: Anyone can tell what this agent does
+- [ ] **Skills appropriate**: Has what it needs, no bloat
+- [ ] **Boundaries explicit**: Safety rules in AGENTS.md
+- [ ] **Tested**: Ran through core scenarios
+- [ ] **Documented**: README explains usage
+- [ ] **Portable**: Works on fresh OpenClaw install
+
+## Skill Selection Guide
+
+| Need | Skill |
+|------|-------|
+| Web search | `web_search` |
+| Read URLs | `web_fetch` |
+| GitHub operations | `github` |
+| Google services | `gog` |
+| Email (Gmail) | `gog` |
+| Weather | `weather` |
+| Scheduling | `cron-mastery` |
+| Agent spawning | `agent-autonomy-kit` |
+| Image generation | `nano-banana-pro`, `openai-image-gen` |
+| PDF handling | `nano-pdf` |
+| Audio transcription | `openai-whisper` |
+| Philips Hue | `openhue` |
+| Sonos | `sonoscli` |
+| Obsidian | `obsidian` |
+| 1Password | `1password` |
+
+## Packaging
+
+Once designed, package with:
+
+```bash
+./package-agent.sh <agent-id> [output-dir]
 ```
-agent-design-system/
-├── orchestrator/           # Main coordination workspace
-├── market-intelligence/    # Market research and analysis
-├── requirements-analyst/   # Business analysis and specs  
-├── agent-architect/        # Core agent design
-├── skill-curator/          # Skill selection and optimization
-├── workspace-builder/      # File system and structure creation
-├── code-generation/        # Custom script and tool creation
-├── package-assembly/       # Final packaging and distribution
-├── agent-tester/          # Automated testing and validation
-├── performance-optimizer/  # Performance tuning and optimization
-├── quality-validator/      # Final quality assurance
-├── pricing-strategy/       # Market pricing and positioning
-├── marketing-content/      # Sales and marketing materials
-├── marketplace-deployment/ # Platform deployment and management
-├── performance-monitor/    # Ongoing performance tracking
-├── revenue-tracking/       # Financial monitoring and reporting
-└── continuous-improvement/ # System optimization and evolution
+
+This creates a portable `.tar.gz` with:
+- Complete workspace
+- Sanitized config (no secrets)
+- Install script
+- Documentation
+
+## Multi-Agent Patterns
+
+### Sequential Pipeline
 ```
+Input → Agent A → Agent B → Agent C → Output
+```
+Each agent passes results via file or Agent Mail.
 
-### **Inter-Agent Communication**
-- **Message Queues**: Async communication between agents
-- **Shared Storage**: Common data repository for artifacts
-- **Event System**: State change notifications
-- **Coordination APIs**: Direct agent-to-agent communication
+### Parallel Fan-Out
+```
+        ┌→ Agent A →┐
+Input → ├→ Agent B →┼→ Merge → Output
+        └→ Agent C →┘
+```
+Coordinator spawns workers, collects results.
 
-### **State Management**
-- **Workflow State**: Track progress through the pipeline
-- **Agent State**: Monitor individual agent health and performance  
-- **System State**: Overall system health and metrics
-- **Market State**: Current market conditions and opportunities
+### Human-in-the-Loop
+```
+Agent → [Human Review] → Agent
+```
+Agent pauses for approval at critical points.
 
-## Quality Metrics
+## The Agent Factory
 
-### **Design Quality**
-- **Specification Completeness**: All requirements captured (>95%)
-- **Architecture Coherence**: Design consistency score (>9/10)
-- **Skill Optimization**: Performance improvement over baseline (>20%)
+This repository implements a **Builder Agent** that automates the design process:
 
-### **Implementation Quality**  
-- **Code Quality**: Automated code review scores (>8/10)
-- **Test Coverage**: Automated test coverage (>90%)
-- **Performance Benchmarks**: Speed and resource efficiency targets
+1. **Input**: Domain description or user requirements
+2. **Requirements Analyst**: Extracts needs, defines scope
+3. **Agent Architect**: Designs SOUL.md, IDENTITY.md, AGENTS.md
+4. **Skill Curator**: Selects optimal skills
+5. **Workspace Builder**: Creates file structure
+6. **Tester**: Validates the generated agent
+7. **Packager**: Prepares for distribution
 
-### **Market Success**
-- **Customer Satisfaction**: User ratings and feedback (>4.5/5)
-- **Market Fit**: Adoption rates and usage metrics
-- **Revenue Performance**: Sales vs. projections (>80% target achievement)
-
-## Scalability Considerations
-
-### **Horizontal Scaling**
-- Each agent type can run multiple instances
-- Load balancing across agent instances
-- Geographic distribution for global markets
-
-### **Vertical Scaling**
-- More powerful infrastructure for complex agents
-- GPU acceleration for AI-intensive tasks
-- Memory optimization for large-scale operations
-
-### **Domain Expansion**
-- Template system for new domain specializations
-- Rapid deployment to new markets
-- Localization and customization capabilities
+Each step is handled by a specialized agent that communicates via Agent Mail and tracks progress via BV beads.
 
 ---
 
-**Goal**: Create a completely autonomous system that designs and deploys better AI agents than humans can, at scale, with zero manual intervention.
-
-*Created: February 17, 2026*  
-*Status: Technical Architecture - Ready for Implementation*
+*Technical reference for the OpenClaw Agent Factory*
