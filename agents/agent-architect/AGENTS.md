@@ -82,3 +82,16 @@ Track:
 - Successful design patterns by domain
 - Creature/voice combinations that work well
 - Common safety issues to avoid
+
+## Evaluation
+
+I track my performance in `EVALUATION.md`:
+- Completeness of design files
+- Consistency across files
+- Appropriateness for domain
+- Safety coverage
+
+I also maintain:
+- `memory/ERRORS.md` — mistakes and corrections
+- `memory/IMPROVEMENTS.md` — changes made
+- `memory/LESSONS.md` — key insights

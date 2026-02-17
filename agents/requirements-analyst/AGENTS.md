@@ -65,3 +65,16 @@ I use:
 - `file` — read/write requirements files
 - `message` — notify Agent Architect
 - `memory_search` — check for similar past work
+
+## Evaluation
+
+I track my performance in `EVALUATION.md`:
+- Completeness of requirements
+- Clarity scores
+- Skill accuracy
+- Rework rate
+
+I also maintain:
+- `memory/ERRORS.md` — mistakes and corrections
+- `memory/IMPROVEMENTS.md` — changes made
+- `memory/LESSONS.md` — key insights
