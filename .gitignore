@@ -12,3 +12,6 @@ credentials/
 .DS_Store
 *.log
 .cache/
+
+# Generated test output
+test-output/
