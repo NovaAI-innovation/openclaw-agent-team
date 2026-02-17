@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "skills": {
+    "clawddocs": {
+      "version": "1.2.2",
+      "installedAt": 1771288747136
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1771289130425
+    },
+    "self-improving-agent": {
+      "version": "1.0.5",
+      "installedAt": 1771289226525
+    },
+    "agent-earner": {
+      "version": "1.0.0",
+      "installedAt": 1771290385906
+    },
+    "agent-directory": {
+      "version": "1.2.0",
+      "installedAt": 1771290387433
+    },
+    "agent-swarm-workflow": {
+      "version": "1.0.0",
+      "installedAt": 1771290978642
+    },
+    "agent-builder": {
+      "version": "1.0.0",
+      "installedAt": 1771290949892
+    },
+    "agent-autonomy-kit": {
+      "version": "1.0.0",
+      "installedAt": 1771290971761
+    },
+    "agent-evaluation": {
+      "version": "1.0.0",
+      "installedAt": 1771290973268
+    },
+    "skill-scanner": {
+      "version": "0.1.2",
+      "installedAt": 1771290993132
+    },
+    "subagent-spawn-command-builder": {
+      "version": "0.1.2",
+      "installedAt": 1771291300603
+    },
+    "ez-cronjob": {
+      "version": "1.0.0",
+      "installedAt": 1771291147971
+    },
+    "agentx-marketplace": {
+      "version": "1.0.1",
+      "installedAt": 1771291149372
+    },
+    "cron-mastery": {
+      "version": "1.0.3",
+      "installedAt": 1771291294826
+    },
+    "agentmail": {
+      "version": "1.1.1",
+      "installedAt": 1771293026113
+    },
+    "guardian-angel": {
+      "version": "3.1.2",
+      "installedAt": 1771293032951
+    },
+    "crypto-market-data": {
+      "version": "1.0.2",
+      "installedAt": 1771292728194
+    },
+    "business-development": {
+      "version": "1.0.0",
+      "installedAt": 1771293070189
+    },
+    "business-plan": {
+      "version": "0.1.0",
+      "installedAt": 1771293076441
+    },
+    "business-administration": {
+      "version": "1.0.0",
+      "installedAt": 1771293088394
+    },
+    "reddit-scraper": {
+      "version": "1.0.0",
+      "installedAt": 1771293021440
+    },
+    "crypto-tools": {
+      "version": "1.0.0",
+      "installedAt": 1771293063358
+    },
+    "superdesign": {
+      "version": "1.0.0",
+      "installedAt": 1771293094620
+    }
+  }
+}

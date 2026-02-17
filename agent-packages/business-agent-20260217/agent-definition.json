@@ -1,0 +1,15 @@
+{
+  "id": "business-agent",
+  "config": {
+  "id": "business-agent",
+  "name": "business-agent",
+  "workspace": "/data/.openclaw/workspace-business",
+  "agentDir": "/data/.openclaw/agents/business-agent/agent",
+  "model": "anthropic/claude-opus-4-5"
+},
+  "created": "2026-02-17T01:44:38-05:00",
+  "version": "1.0.0",
+  "requires": {
+    "openclaw": ">=2026.2.0"
+  }
+}
