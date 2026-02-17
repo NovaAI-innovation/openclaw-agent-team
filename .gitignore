@@ -1,0 +1,14 @@
+# OpenClaw sensitive files
+*.jsonl
+*transcript*
+MEMORY.md
+memory/
+.env
+*.key
+*.secret
+credentials/
+
+# System files  
+.DS_Store
+*.log
+.cache/
